@@ -1,0 +1,7 @@
+src,dst,mode,duration_mins,cost_inr,distance_km,route_code
+Roorkee,Delhi,BUS,180,600,185,UPSRTC-101
+Roorkee,Delhi,TRAIN,240,300,175,12004-Shatabdi
+Roorkee,Dehradun,BUS,60,150,70,UTC-202
+Dehradun,Mumbai,FLIGHT,120,4000,1450,6E-405
+Delhi,Mumbai,FLIGHT,120,5000,1150,AI-101
+Delhi,Mumbai,TRAIN,960,800,1384,12952-Rajdhani

@@ -1,0 +1,19 @@
+# Compiled C++ artifacts & build directories
+build/
+*.o
+*.obj
+*.exe
+*.out
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+Testing/
+
+# Generated runtime outputs
+outputs/
+
+# Editor & OS files
+.vscode/
+.DS_Store
+Thumbs.db
