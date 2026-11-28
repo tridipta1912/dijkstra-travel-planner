@@ -26,7 +26,7 @@ int main() {
     assert(roorkeeId != -1);
     const auto& outgoing = graph.getEdgesFrom(roorkeeId);
     assert(outgoing.size() == 2);
-    assert(outgoing[0].id != outgoing[1].id);
+    assert(outgoing[0] != outgoing[1]);
 
     // Updating existing edge in place should keep edge count but bump version
     int e3_updated = graph.addEdge("Delhi", "Mumbai", "FLIGHT", 120, 4200, 1150, "AI-101");

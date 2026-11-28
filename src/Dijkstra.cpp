@@ -106,7 +106,8 @@ RouteResult findShortestRoute(const Graph& graph, int srcId, int dstId,
             break;
         }
 
-        for (const Edge& e : graph.getEdgesFrom(u)) {
+        for (int eid : graph.getEdgesFrom(u)) {
+            const Edge& e = graph.getEdge(eid);
             double w = config.calculateEdgeWeight(e);
             double newScore = dist[u] + w;
             int newHops = hops[u] + 1;
