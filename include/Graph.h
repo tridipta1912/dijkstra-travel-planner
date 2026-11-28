@@ -22,7 +22,7 @@ class Graph {
 private:
     std::vector<std::string> cityNames;
     std::unordered_map<std::string, int> cityToId;
-    std::vector<std::vector<Edge>> adj;
+    std::vector<std::vector<int>> adj;
     std::vector<Edge> allEdges;
     long long version;
 
@@ -56,8 +56,8 @@ public:
                 const std::string& mode, double duration, double cost,
                 double distance, const std::string& routeCode);
 
-    // Returns all outgoing edges from a city ID.
-    const std::vector<Edge>& getEdgesFrom(int u) const;
+    // Returns all outgoing edge IDs from a city ID.
+    const std::vector<int>& getEdgesFrom(int u) const;
 
     // Returns an edge by its unique edge ID.
     const Edge& getEdge(int edgeId) const;

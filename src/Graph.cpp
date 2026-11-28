@@ -89,13 +89,13 @@ int Graph::addEdge(const string& src, const string& dst, const string& mode,
     string cleanCode = trim(routeCode);
 
     // Update existing edge if attributes changed (idempotent upsert)
-    for (Edge& existing : adj[u]) {
+    for (int eid : adj[u]) {
+        Edge& existing = allEdges[eid];
         if (existing.v == v && existing.mode == cleanMode && existing.routeCode == cleanCode) {
             if (existing.duration != duration || existing.cost != cost || existing.distance != distance) {
                 existing.duration = duration;
                 existing.cost = cost;
                 existing.distance = distance;
-                allEdges[existing.id] = existing;
                 version++;
             }
             return existing.id;
@@ -106,14 +106,14 @@ int Graph::addEdge(const string& src, const string& dst, const string& mode,
     int edgeId = static_cast<int>(allEdges.size());
     Edge newEdge{edgeId, u, v, cleanMode, duration, cost, distance, cleanCode};
     allEdges.push_back(newEdge);
-    adj[u].push_back(newEdge);
+    adj[u].push_back(edgeId);
     version++;
     return edgeId;
 }
 
-// Returns all outgoing edges from a city ID.
-const vector<Edge>& Graph::getEdgesFrom(int u) const {
-    static const vector<Edge> emptyList;
+// Returns all outgoing edge IDs from a city ID.
+const vector<int>& Graph::getEdgesFrom(int u) const {
+    static const vector<int> emptyList;
     if (u < 0 || u >= static_cast<int>(adj.size())) {
         return emptyList;
     }
